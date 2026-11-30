@@ -3,11 +3,24 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [5173, 3001],
+  "forwardPorts": [
+    5173,
+    3001
+  ],
   "portsAttributes": {
-    "5173": { "label": "Painel SupriMax", "onAutoForward": "openBrowser" },
-    "3001": { "label": "API", "onAutoForward": "silent" }
+    "5173": {
+      "label": "Painel SupriMax",
+      "onAutoForward": "openBrowser"
+    },
+    "3001": {
+      "label": "API",
+      "onAutoForward": "silent"
+    }
   },
   "postCreateCommand": "bash .devcontainer/preparar.sh",
-  "postStartCommand": "bash .devcontainer/iniciar.sh"
+  "postAttachCommand": {
+    "api": "bash .devcontainer/iniciar.sh api",
+    "painel": "bash .devcontainer/iniciar.sh painel",
+    "mobile": "bash .devcontainer/iniciar.sh mobile"
+  }
 }
