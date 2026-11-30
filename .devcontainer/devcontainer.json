@@ -5,6 +5,7 @@
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "forwardPorts": [
     5173,
+    8550,
     3001
   ],
   "portsAttributes": {
@@ -15,6 +16,10 @@
     "3001": {
       "label": "API",
       "onAutoForward": "silent"
+    },
+    "8550": {
+      "label": "App Mobile (web)",
+      "onAutoForward": "notify"
     }
   },
   "postCreateCommand": "bash .devcontainer/preparar.sh",
